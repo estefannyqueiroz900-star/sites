@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyFlow | Controle Financeiro</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header class="topo">
+            <div class="logo">
+                <div class="logo-icon">M</div>
+                <div>
+                    <h1>Money<span>Flow</span></h1>
+                    <p>Controle financeiro inteligente</p>
+                </div>
+            </div>
+
+            <div class="data-atual" id="dataAtual"></div>
+        </header>
+
+        <main>
+
+            <section class="boas-vindas">
+                <div>
+                    <h2>Seu dinheiro, sob controle.</h2>
+                    <p>Acompanhe suas movimentações e organize sua vida financeira.</p>
+                </div>
+                <div class="icone-financeiro">↗</div>
+            </section>
+
+            <!-- RESUMO FINANCEIRO -->
+
+            <section class="resumo">
+
+                <div class="card-resumo saldo">
+                    <div class="card-topo">
+                        <span>Saldo atual</span>
+                        <div class="card-icone">💰</div>
+                    </div>
+                    <h2 id="saldoTotal">R$ 0,00</h2>
+                    <p>Resultado das movimentações</p>
+                </div>
+
+                <div class="card-resumo">
+                    <div class="card-topo">
+                        <span>Total de entradas</span>
+                        <div class="card-icone verde">↗</div>
+                    </div>
+                    <h2 class="texto-verde" id="totalEntradas">R$ 0,00</h2>
+                    <p>Dinheiro recebido</p>
+                </div>
+
+                <div class="card-resumo">
+                    <div class="card-topo">
+                        <span>Total de saídas</span>
+                        <div class="card-icone vermelho">↙</div>
+                    </div>
+                    <h2 class="texto-vermelho" id="totalSaidas">R$ 0,00</h2>
+                    <p>Dinheiro gasto</p>
+                </div>
+
+            </section>
+
+            <!-- FORMULÁRIO -->
+
+            <section class="conteudo">
+
+                <div class="painel formulario-painel">
+
+                    <div class="titulo-painel">
+                        <div>
+                            <h3>Nova movimentação</h3>
+                            <p>Preencha os dados abaixo</p>
+                        </div>
+                        <span class="simbolo">＋</span>
+                    </div>
+
+                    <form id="formTransacao">
+
+                        <input type="hidden" id="editandoId">
+
+                        <div class="campo">
+                            <label for="descricao">Descrição</label>
+                            <input
+                                type="text"
+                                id="descricao"
+                                placeholder="Ex: Compra de material escolar"
+                                maxlength="100"
+                                required
+                            >
+                        </div>
+
+                        <div class="campo">
+                            <label>Tipo de movimentação</label>
+
+                            <div class="tipos">
+                                <label class="tipo-opcao entrada">
+                                    <input type="radio" name="tipo" value="entrada" checked>
+                                    <span>↗ Entrada</span>
+                                </label>
+
+                                <label class="tipo-opcao saida">
+                                    <input type="radio" name="tipo" value="saida">
+                                    <span>↙ Saída</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="campo">
+                            <label for="categoria">Categoria</label>
+                            <select id="categoria" required>
+                                <option value="">Selecione uma categoria</option>
+                                <option value="Alimentação">🍔 Alimentação</option>
+                                <option value="Saúde">💊 Saúde</option>
+                                <option value="Lazer">🎮 Lazer</option>
+                                <option value="Transporte">🚗 Transporte</option>
+                                <option value="Educação">📚 Educação</option>
+                                <option value="Outros">📦 Outros</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="valor">Valor (R$)</label>
+                            <input
+                                type="number"
+                                id="valor"
+                                placeholder="0,00"
+                                min="0.01"
+                                step="0.01"
+                                required
+                            >
+                        </div>
+
+                        <div class="campo">
+                            <label for="data">Data</label>
+                            <input type="date" id="data" required>
+                        </div>
+
+                        <button type="submit" class="botao-principal" id="botaoSalvar">
+                            + Adicionar movimentação
+                        </button>
+
+                        <button type="button" class="botao-cancelar" id="botaoCancelar" hidden>
+                            Cancelar edição
+                        </button>
+
+                    </form>
+                </div>
+
+                <!-- HISTÓRICO -->
+
+                <div class="painel historico-painel">
+
+                    <div class="titulo-painel">
+                        <div>
+                            <h3>Histórico de movimentações</h3>
+                            <p>Confira todos os seus registros</p>
+                        </div>
+                        <span class="historico-icone">▤</span>
+                    </div>
+
+                    <div class="filtros">
+
+                        <div class="busca">
+                            <span>⌕</span>
+                            <input
+                                type="search"
+                                id="pesquisa"
+                                placeholder="Pesquisar descrição..."
+                            >
+                        </div>
+
+                        <select id="filtroCategoria">
+                            <option value="">Todas as categorias</option>
+                            <option value="Alimentação">Alimentação</option>
+                            <option value="Saúde">Saúde</option>
+                            <option value="Lazer">Lazer</option>
+                            <option value="Transporte">Transporte</option>
+                            <option value="Educação">Educação</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+
+                    </div>
+
+                    <div class="tabela-container">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Descrição</th>
+                                    <th>Categoria</th>
+                                    <th>Data</th>
+                                    <th>Valor</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="listaTransacoes">
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                    <div class="mensagem-vazia" id="mensagemVazia">
+                        <div>📊</div>
+                        <h4>Nenhuma movimentação encontrada</h4>
+                        <p>Adicione sua primeira movimentação para começar.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer>
+            <p>MoneyFlow © 2026 | Organize seu dinheiro com inteligência.</p>
+            <span>Desenvolvido com HTML, CSS e JavaScript</span>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
